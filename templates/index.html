@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Port Scanner - Webbapp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🔍 Port Scanner</h1>
+                <p>Skanna portar och identifiera tjänster på din nätverk</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Scan Form -->
+            <section class="scan-section" id="scanSection">
+                <div class="card">
+                    <h2>Scanna Portar</h2>
+
+                    <form id="scanForm" class="form">
+                        <!-- Host Input -->
+                        <div class="form-group">
+                            <label for="hostInput">Målvärd</label>
+                            <input type="text" id="hostInput" name="host" class="input"
+                                placeholder="Exempel: scanme.nmap.org" value="scanme.nmap.org" required>
+                            <small>IP-adress eller domännamn</small>
+                        </div>
+
+                        <!-- Port Range -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startPort">Startport</label>
+                                <input type="number" id="startPort" name="start_port" class="input" min="1" max="65535"
+                                    value="20" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="endPort">Slutport</label>
+                                <input type="number" id="endPort" name="end_port" class="input" min="1" max="65535"
+                                    value="100" required>
+                            </div>
+                        </div>
+
+                        <!-- Timeout -->
+                        <div class="form-group">
+                            <label for="timeoutInput">Timeout (sekunder)</label>
+                            <input type="number" id="timeoutInput" name="timeout" class="input" min="0.1" max="10"
+                                step="0.1" value="1.0" required>
+                            <small>Hur länge man väntar på svar från varje port</small>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="button button-primary" id="scanButton">
+                            🚀 Scanna Portar
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="card">
+                    <div class="results-header">
+                        <h2>Skanningsresultat</h2>
+                        <button class="button button-secondary" id="backButton">← Tillbaka</button>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loadingState" class="loading">
+                        <div class="progress-counter">
+                            <p id="counterValue">0</p>
+                            <p class="counter-text">portar skannade</p>
+                        </div>
+                        <p id="statusText">Skannar portar...</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Results Table -->
+                    <table class="results-table" id="resultsTable" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>Port</th>
+                                <th>Status</th>
+                                <th>Tjänst</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                        </tbody>
+                    </table>
+
+                    <!-- No Results -->
+                    <div id="noResults" style="display: none;" class="no-results">
+                        <p>❌ Inga öppna portar hittades</p>
+                    </div>
+
+                    <!-- Results Summary -->
+                    <div id="resultsSummary" class="results-summary" style="display: none;">
+                        <div class="summary-stat">
+                            <span class="summary-label">Målvärd:</span>
+                            <span class="summary-value" id="summaryHost"></span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="summary-label">Öppna portar:</span>
+                            <span class="summary-value" id="summaryCount"></span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="summary-label">Tidsstämpel:</span>
+                            <span class="summary-value" id="summaryTime"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="card card-error">
+                    <h3>⚠️ Fel uppstod</h3>
+                    <p id="errorMessage"></p>
+                    <button class="button button-secondary" id="errorButton">← Tillbaka</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Created by Jacob</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
